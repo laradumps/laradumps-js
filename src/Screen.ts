@@ -11,9 +11,9 @@ export default {
 
     toScreen(screenName: string, screenRaisenIn: number=0, newWindow: boolean=false): _LaraDumps {
         return this.send("screen", {
-            "screen": {
+            "to_screen": {
                 "screen_name": screenName,
-                "raisen_in": screenRaisenIn,
+                "raise_in": screenRaisenIn,
                 "new_window": newWindow
             }
         });

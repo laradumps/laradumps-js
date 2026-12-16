@@ -21,13 +21,15 @@ export function configure({
     workdir = '',
     wsl_config = '',
     application_path = '',
-}) {
+    token = '',
+} = {}) {
     globalThis.CONFIG_LARADUMPS = {
         host: `http://${host}:${port}`,
         auto_invoke_app: auto_invoke_app,
         workdir,
         wsl_config,
         application_path,
+        token,
     }
 }
 
@@ -38,9 +40,10 @@ globalThis._sleep = sleep;
 globalThis.CONFIG_LARADUMPS = {
     host: 'http://127.0.0.1:9191',
     auto_invoke_app: false,
-    workdir: '/var/www/html',
-    wsl_config: 'wsl+Ubuntu/',
+    workdir: '',
+    wsl_config: '',
     application_path: '',
+    token: '',
 };
 
 import LaraDumps from "./src/LaraDumps";

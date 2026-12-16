@@ -1,8 +1,24 @@
-import { _LaraDumps } from "./types";
+import { _LaraDumps } from "./types.js";
 
-declare module 'laradumps-js' {
-    export function configure(config: { port?: number; host?: string; autoInvoke?: boolean }): void;
-    export function ds(...params): _LaraDumps;
-    export function dsq(...params): _LaraDumps;
-    export default _LaraDumps;
+export interface LaraDumpsConfig {
+    port?: number;
+    host?: string;
+    auto_invoke_app?: boolean;
+    workdir?: string;
+    wsl_config?: string;
+    application_path?: string;
+    token?: string;
+}
+
+export function configure(config: LaraDumpsConfig): void;
+export function ds(...params: any[]): _LaraDumps;
+export function dsq(...params: any[]): never;
+export function sleep(ms: number): Promise<void>;
+
+declare const LaraDumps: _LaraDumps;
+export default LaraDumps;
+
+declare global {
+    function ds(...params: any[]): _LaraDumps;
+    function dsd(...params: any[]): never;
 }

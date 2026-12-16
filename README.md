@@ -90,6 +90,18 @@ Here's an example:
 ds('Hello from LaraDumps!').info();
 ```
 
+### Configuration
+
+The client posts to the LaraDumps desktop app (v5 or later) at `http://127.0.0.1:9191`. Pages served from `localhost`, `*.test` or `*.localhost` need no token. From another machine or a container, pass the app's server token (Settings → Integrations):
+
+```js
+import { configure } from 'laradumps-js'
+
+configure({ host: 'host.docker.internal', port: 9191, token: 'your-app-token' })
+```
+
+Requests go out one at a time, in the order of the calls, so `ds(user).label('user').red()` always reaches the app after its dump. A failed request is logged to the console and never throws in your code.
+
 ### Credits
 
 - Author: [Luan Freitas](https://github.com/luanfreitasdev)

@@ -1,8 +1,26 @@
 {
   "name": "laradumps-js",
-  "version": "0.3.0",
-  "main": "index.js",
+  "version": "5.0.0-beta.2",
+  "type": "module",
+  "main": "dist/laradumps.mjs",
+  "module": "dist/laradumps.mjs",
   "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./dist/laradumps.mjs"
+    },
+    "./browser": "./dist/laradumps.min.js",
+    "./package.json": "./package.json"
+  },
+  "unpkg": "dist/laradumps.min.js",
+  "jsdelivr": "dist/laradumps.min.js",
+  "sideEffects": true,
+  "files": [
+    "dist",
+    "index.d.ts",
+    "types.d.ts"
+  ],
   "repository": {
     "type": "git",
     "url": "git+ssh://git@github.com/laradumps/laradumps-js.git"
@@ -23,7 +41,9 @@
   "license": "MIT",
   "private": false,
   "scripts": {
-    "build": "vite build"
+    "build": "vite build",
+    "test": "node --experimental-strip-types --test \"tests/**/*.test.*\"",
+    "prepublishOnly": "yarn build && yarn test"
   },
   "devDependencies": {
     "typescript": "^5.9.3",
